@@ -1,0 +1,36 @@
+{
+  "name": "nexus-desktop",
+  "version": "19.0.0",
+  "private": true,
+  "description": "Nexus Desktop foundation for macOS",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit --incremental false",
+    "lint": "eslint app src packages/nexus-core/src tests",
+    "test:unit": "node --import tsx --test tests/*.test.mjs",
+    "test": "npm run test:unit && npm run typecheck && npm run build && cargo test --manifest-path src-tauri/Cargo.toml",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.8.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0",
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.3"
+  }
+}
